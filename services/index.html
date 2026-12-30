@@ -1,0 +1,548 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — GIS Gynix</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-olive': '#2D3B2D',
+        'brand-copper': '#B45309',
+        'light-primary': '#182519',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D3B2D',
+        'light-on-primary-container': '#E5F5E1',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCA',
+        'light-on-secondary-container': '#682C00',
+        'light-tertiary': '#311C22',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#483137',
+        'light-on-tertiary-container': '#FDDAE1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F7',
+        'light-on-background': '#1A1C1B',
+        'light-surface': '#F9F9F7',
+        'light-surface-dim': '#DADAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F2',
+        'light-surface-container': '#EEEEEC',
+        'light-surface-container-high': '#E8E8E6',
+        'light-surface-container-highest': '#E2E3E1',
+        'light-on-surface': '#1A1C1B',
+        'light-surface-variant': '#E0E4DC',
+        'light-on-surface-variant': '#444842',
+        'light-outline': '#747872',
+        'light-outline-variant': '#C4C8C0',
+        'light-inverse-surface': '#2F3130',
+        'light-inverse-on-surface': '#F1F1EF',
+        'light-inverse-primary': '#BBCBB8',
+        'dark-primary': '#BBCBB8',
+        'dark-on-primary': '#263426',
+        'dark-primary-container': '#2D3B2D',
+        'dark-on-primary-container': '#D7E7D3',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#E0BEC5',
+        'dark-on-tertiary': '#402A30',
+        'dark-tertiary-container': '#483137',
+        'dark-on-tertiary-container': '#FDDAE1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121413',
+        'dark-on-background': '#E2E3E1',
+        'dark-surface': '#121413',
+        'dark-surface-dim': '#121413',
+        'dark-surface-bright': '#383A38',
+        'dark-surface-container-lowest': '#0D0F0E',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#1E201F',
+        'dark-surface-container-high': '#282A29',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E1',
+        'dark-surface-variant': '#444842',
+        'dark-on-surface-variant': '#C4C8C0',
+        'dark-outline': '#8E928B',
+        'dark-outline-variant': '#444842',
+        'dark-inverse-surface': '#E2E3E1',
+        'dark-inverse-on-surface': '#2F3130',
+        'dark-inverse-primary': '#536252',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Geologica"', 'sans-serif'],
+        'title': ['"Geologica"', 'sans-serif'],
+        'body': ['"Geologica"', 'sans-serif'],
+        'label': ['"Geologica"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'spatial-lift': '350ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'spatial-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'spatial-lift': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tilt-stage { perspective: 1100px; }
+    .tilt-card {
+      transform: rotateY(-8deg) rotateX(4deg);
+      transform-style: preserve-3d;
+      transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tilt-stage:hover .tilt-card {
+      transform: rotateY(-2deg) rotateX(1deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tilt-card { transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-6">
+        <a href="/" class="inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="2" y="2" width="32" height="32" rx="6" class="fill-light-primary"></rect>
+            <path d="M9 21L18 25.5L27 21" stroke="#E5F5E1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M9 16.5L18 21L27 16.5" stroke="#BBCBB8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M18 8.5L27 13L18 17.5L9 13L18 8.5Z" fill="#FD8A42"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tracking-tight leading-none">GIS Gynix</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant leading-none mt-1">SPATIAL &amp; ZONING</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+          <a href="/" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-1 border-b-2 border-transparent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="/services" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-secondary pb-1 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Services</span>
+          </a>
+          <a href="/spatial-lab" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-1 border-b-2 border-transparent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Spatial Lab</span>
+          </a>
+          <a href="/about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-1 border-b-2 border-transparent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">About</span>
+          </a>
+          <a href="/zoning-intel" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-1 border-b-2 border-transparent transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Zoning Intel</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="/book-us" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Book Us</span>
+          </a>
+          <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center p-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors">
+            <svg id="mobile-menu-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg id="mobile-menu-icon-close" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Mobile Navigation" hidden class="md:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-4 flex flex-col gap-1">
+        <a href="/" class="px-3 py-2.5 rounded font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors">Home</a>
+        <a href="/services" aria-current="page" class="px-3 py-2.5 rounded font-label text-label-lg text-light-primary bg-light-surface-container-low">Services</a>
+        <a href="/spatial-lab" class="px-3 py-2.5 rounded font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors">Spatial Lab</a>
+        <a href="/about" class="px-3 py-2.5 rounded font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors">About</a>
+        <a href="/zoning-intel" class="px-3 py-2.5 rounded font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors">Zoning Intel</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Services Hero -->
+      <section class="border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section-md lg:py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 flex flex-col gap-5">
+              
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+                From Single-City Zoning to Nationwide Coverage.
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                We standardize and digitize municipal zoning shapes, dimensional controls, and permitted land uses or build custom WebGIS and remote sensing pipelines for proptech and real estate teams.
+              </p>
+
+              <!-- Interactive Scope Switcher -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="button" data-scope="single" class="scope-btn px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">Single Municipality</button>
+                <button type="button" data-scope="multi" class="scope-btn px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-primary transition-colors duration-state-change">Multi-City / Statewide</button>
+                <button type="button" data-scope="api" class="scope-btn px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-primary transition-colors duration-state-change">Direct Zoning API</button>
+              </div>
+            </div>
+
+            <!-- 3D Tilted Deliverable Spec Card -->
+            <div class="lg:col-span-5 tilt-stage">
+              <div class="tilt-card rounded-lg bg-light-surface-container-low border border-light-outline-variant p-6 shadow-lg flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+                  <span id="scope-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Single Municipality Package</span>
+                  <span id="scope-badge" data-design-text-token="mono-sm" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">48H TURNAROUND</span>
+                </div>
+                <ul id="scope-list" class="flex flex-col gap-2.5"><li class="flex items-center gap-2.5 text-body-md text-light-on-surface"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md">Topology-cleaned Zoning Shapes (GeoJSON / SHP)</span></li><li class="flex items-center gap-2.5 text-body-md text-light-on-surface"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md">Full Dimensional Controls (FAR, Height, Setbacks)</span></li><li class="flex items-center gap-2.5 text-body-md text-light-on-surface"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md">Permitted Land Uses (PLU) &amp; Conditional Matrix</span></li><li class="flex items-center gap-2.5 text-body-md text-light-on-surface"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span><span data-design-text-token="body-md">Quarterly or on-demand ordinance refresh</span></li></ul>
+                <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+                  <a id="scope-cta" href="/book-us?service=US%20Zoning%20Data%20(Shapes%2C%20Controls%2C%20PLUs)&amp;coverage=Single%20Municipality" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change w-full">
+                    <span data-design-text-token="label-md">Contact Us for This Package</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Service Breakdown -->
+      <section class="border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section-md lg:py-section-lg flex flex-col gap-12">
+
+          <!-- Pillar 1: US Municipal Zoning Data -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start p-8 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+            <div class="lg:col-span-5 flex flex-col gap-4 items-start">
+              
+              <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-on-surface">US Municipal Zoning Data</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Whether your team is underwriting one target city or powering a nationwide proptech platform, we extract, normalize, and maintain municipal zoning codes with zero manual cleanup.
+              </p>
+              <a href="/book-us?service=US%20Zoning%20Data%20(Shapes%2C%20Controls%2C%20PLUs)" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change mt-1">
+                <span data-design-text-token="label-md">Request Zoning Data</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Zoning Shapes</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Parcel-aligned district polygons, overlay zones, and historic boundaries.</p>
+              </div>
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Controls</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Structured FAR, max height, front/side/rear setbacks, and lot coverage.</p>
+              </div>
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">PLUs</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">By-right, conditional, special-permit, and prohibited use classifications.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 2: Zoning API & Data Feeds -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start p-8 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+            <div class="lg:col-span-5 flex flex-col gap-4 items-start">
+              
+              <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-on-surface">Zoning API &amp; Sync</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Integrate live US zoning intelligence directly into your CRM, listing portal, or underwriting engine with predictable JSON schemas and sub-100ms spatial queries.
+              </p>
+              <a href="/book-us?service=Direct%20Zoning%20REST%20API" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change mt-1">
+                <span data-design-text-token="label-md">Request Zoning API</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Point &amp; Parcel Lookup</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Query by lat/lng, street address, or APN for instant zoning &amp; PLU attributes.</p>
+              </div>
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bulk &amp; Webhook Updates</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Automated S3/Snowflake drops and webhooks whenever city ordinances change.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 3: WebGIS & GIS/RS Analysis -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start p-8 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+            <div class="lg:col-span-5 flex flex-col gap-4 items-start">
+              
+              <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-on-surface">WebGIS &amp; Geo-Spatial/RS Analysis</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Beyond zoning data, our geospatial engineers build bespoke WebGIS portals and execute satellite remote sensing studies for site feasibility and environmental due diligence.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 mt-1">
+                <a href="/book-us?service=Custom%20WebGIS%20Portal" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Request WebGIS Service</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a href="/book-us?service=GIS%20%26%20Remote%20Sensing%20Analysis" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Request Geo-Spatial/RS Service</span>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Interactive WebGIS</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vector-tile web maps, 3D parcel massing previews, and multi-attribute filters.</p>
+              </div>
+              <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Remote Sensing (RS)</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Land-cover classification, impervious surface mapping, DEM slope, NDVI and mineral analysis. Or any other analysis your team needs.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Custom GIS Solutions & Supported Delivery Formats -->
+      <section class="border-b border-light-outline-variant bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section-md flex flex-col gap-10">
+          <!-- Custom GIS Solutions Banner -->
+          <div class="p-8 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="max-w-2xl flex flex-col gap-3">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">CUSTOM GEOSPATIAL WORKFLOWS</span>
+              <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-light-on-surface text-balance">
+                Need Cadastral Mapping, Urban Planning, or Another Custom GIS Solution?
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Beyond our core zoning and API tracks, we deliver cadastral parcel digitization, urban &amp; regional planning maps, FTTH fiber network design, and terrain or mineral exploration etc.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span data-design-text-token="mono-sm" class="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">Cadastral Mapping</span>
+                <span data-design-text-token="mono-sm" class="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">Urban Planning</span>
+                <span data-design-text-token="mono-sm" class="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">FTTH Network Design</span>
+                <span data-design-text-token="mono-sm" class="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">Spatial Digitization &amp; QA</span>
+              </div>
+            </div>
+            <div class="shrink-0">
+              <a href="/book-us?service=Custom%20GIS%20Solution%20(Cadastral%2C%20Urban%20Planning%2C%20etc.)" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Contact Us for Custom GIS</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Supported Delivery Formats -->
+          
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Comprehensive Enterprise Footer -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-light-outline-variant">
+          <div class="md:col-span-5 flex flex-col gap-4">
+            <div class="inline-flex items-center gap-3">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="32" height="32" rx="6" class="fill-light-primary"></rect>
+                <path d="M9 21L18 25.5L27 21" stroke="#E5F5E1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M9 16.5L18 21L27 16.5" stroke="#BBCBB8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M18 8.5L27 13L18 17.5L9 13L18 8.5Z" fill="#FD8A42"></path>
+              </svg>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">GIS Gynix</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant max-w-xs text-pretty"><span style="letter-spacing: 0.1px;">Helping proptech, real estate and civil engineering companies to keep their zoning data up to date and current. Turning spatial data into reality.</span></p>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">gisgynix@gmail.com</span>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-3">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Navigation</h3>
+            <ul class="flex flex-col gap-2 text-body-sm text-light-on-surface-variant">
+              <li><a href="/" class="hover:text-light-primary transition-colors">Home</a></li>
+              <li><a href="/services" class="hover:text-light-primary transition-colors">Services</a></li>
+              <li><a href="/spatial-lab" class="hover:text-light-primary transition-colors">Spatial Lab</a></li>
+              <li><a href="/about" class="hover:text-light-primary transition-colors">About</a></li>
+              <li><a href="/zoning-intel" class="hover:text-light-primary transition-colors">Zoning Intel</a></li>
+              <li><a href="/book-us" class="hover:text-light-primary transition-colors">Book Us</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-3">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Coverage Updates</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Monthly US municipal zoning digest &amp; API changelog.</p>
+            <form class="flex gap-2" onsubmit="return false;">
+              <input type="email" placeholder="Work email" aria-label="Work email for coverage updates" class="flex-1 min-w-0 px-3 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none">
+              <button type="submit" class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors">Join</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-body-sm text-light-on-surface-variant">
+          <span data-design-text-token="body-sm">© 2026 GIS Gynix. All rights reserved.</span>
+          <div class="flex items-center gap-6">
+            <a href="/privacy-policy" class="hover:text-light-primary transition-colors">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const scopes = {
+        single: {
+          title: 'Single Municipality Package',
+          badge: '48H TURNAROUND',
+          ctaHref: '/book-us?service=US%20Zoning%20Data%20(Shapes%2C%20Controls%2C%20PLUs)&coverage=Single%20Municipality',
+          items: [
+            'Topology-cleaned Zoning Shapes (GeoJSON / SHP)',
+            'Full Dimensional Controls (FAR, Height, Setbacks)',
+            'Permitted Land Uses (PLU) & Conditional Matrix',
+            'Quarterly or on-demand ordinance refresh'
+          ]
+        },
+        multi: {
+          title: 'Multi-City & Statewide Feed',
+          badge: 'CUSTOM SCHEDULE',
+          ctaHref: '/book-us?service=US%20Zoning%20Data%20(Shapes%2C%20Controls%2C%20PLUs)&coverage=Multi-City%20%2F%20Metro%20Region',
+          items: [
+            'Unified schema across 10 to 500+ municipalities',
+            'Cross-jurisdiction PLU normalization',
+            'Automated S3, Snowflake, or PostGIS delivery',
+            'Dedicated QA & municipal change tracking'
+          ]
+        },
+        api: {
+          title: 'Direct Zoning REST API',
+          badge: '99.94% SLA',
+          ctaHref: '/book-us?service=Direct%20Zoning%20REST%20API&coverage=Statewide%20%2F%20Nationwide',
+          items: [
+            'Sub-85ms parcel & coordinate zoning lookup',
+            'Full GeoJSON polygon + dimensional JSON response',
+            'Webhook alerts on municipal ordinance updates',
+            'Staging sandbox key & developer documentation'
+          ]
+        }
+      };
+
+      const btns = document.querySelectorAll('.scope-btn');
+      const titleEl = document.getElementById('scope-title');
+      const badgeEl = document.getElementById('scope-badge');
+      const listEl = document.getElementById('scope-list');
+      const ctaEl = document.getElementById('scope-cta');
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-scope');
+          const data = scopes[key];
+          if (!data) return;
+          titleEl.textContent = data.title;
+          badgeEl.textContent = data.badge;
+          if (ctaEl && data.ctaHref) ctaEl.setAttribute('href', data.ctaHref);
+          listEl.innerHTML = data.items.map(function (item) {
+            return '<li class="flex items-center gap-2.5 text-body-md text-light-on-surface">' +
+              '<span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>' +
+              '<span data-design-text-token="body-md">' + item + '</span></li>';
+          }).join('');
+          btns.forEach(function (b) {
+            const active = b === btn;
+            b.className = active
+              ? 'scope-btn px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+              : 'scope-btn px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:border-light-primary transition-colors duration-state-change';
+          });
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const iconOpen = document.getElementById('mobile-menu-icon-open');
+      const iconClose = document.getElementById('mobile-menu-icon-close');
+      if (!btn || !drawer) return;
+      btn.addEventListener('click', function () {
+        const isOpen = !drawer.hidden;
+        drawer.hidden = isOpen;
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        if (iconOpen) iconOpen.classList.toggle('hidden', !isOpen);
+        if (iconClose) iconClose.classList.toggle('hidden', isOpen);
+      });
+    })();
+  </script>
+</body></html>
