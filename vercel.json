@@ -1,34 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "rewrites": [
+  "framework": null,
+  "buildCommand": "node seo-build.js",
+  "outputDirectory": ".",
+  "trailingSlash": false,
+  "headers": [
     {
-      "source": "/",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/services",
-      "destination": "/services/index.html"
-    },
-    {
-      "source": "/spatial-lab",
-      "destination": "/spatial-lab/index.html"
-    },
-    {
-      "source": "/about",
-      "destination": "/about/index.html"
-    },
-    {
-      "source": "/zoning-intel",
-      "destination": "/zoning-intel/index.html"
-    },
-    {
-      "source": "/book-us",
-      "destination": "/book-us/index.html"
-    },
-    {
-      "source": "/privacy-policy",
-      "destination": "/privacy-policy/index.html"
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     }
   ]
 }

@@ -1,169 +1,22 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Book Us — GIS Gynix</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'brand-olive': '#2D3B2D',
-        'brand-copper': '#B45309',
-        'light-primary': '#182519',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#2D3B2D',
-        'light-on-primary-container': '#E5F5E1',
-        'light-secondary': '#9B4500',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FFDBCA',
-        'light-on-secondary-container': '#682C00',
-        'light-tertiary': '#311C22',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#483137',
-        'light-on-tertiary-container': '#FDDAE1',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#F9F9F7',
-        'light-on-background': '#1A1C1B',
-        'light-surface': '#F9F9F7',
-        'light-surface-dim': '#DADAD8',
-        'light-surface-bright': '#FFFFFF',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F4F4F2',
-        'light-surface-container': '#EEEEEC',
-        'light-surface-container-high': '#E8E8E6',
-        'light-surface-container-highest': '#E2E3E1',
-        'light-on-surface': '#1A1C1B',
-        'light-surface-variant': '#E0E4DC',
-        'light-on-surface-variant': '#444842',
-        'light-outline': '#747872',
-        'light-outline-variant': '#C4C8C0',
-        'light-inverse-surface': '#2F3130',
-        'light-inverse-on-surface': '#F1F1EF',
-        'light-inverse-primary': '#BBCBB8',
-        'dark-primary': '#BBCBB8',
-        'dark-on-primary': '#263426',
-        'dark-primary-container': '#2D3B2D',
-        'dark-on-primary-container': '#D7E7D3',
-        'dark-secondary': '#FFB68E',
-        'dark-on-secondary': '#532200',
-        'dark-secondary-container': '#AB4C00',
-        'dark-on-secondary-container': '#FFE2D5',
-        'dark-tertiary': '#E0BEC5',
-        'dark-on-tertiary': '#402A30',
-        'dark-tertiary-container': '#483137',
-        'dark-on-tertiary-container': '#FDDAE1',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#121413',
-        'dark-on-background': '#E2E3E1',
-        'dark-surface': '#121413',
-        'dark-surface-dim': '#121413',
-        'dark-surface-bright': '#383A38',
-        'dark-surface-container-lowest': '#0D0F0E',
-        'dark-surface-container-low': '#1A1C1B',
-        'dark-surface-container': '#1E201F',
-        'dark-surface-container-high': '#282A29',
-        'dark-surface-container-highest': '#333534',
-        'dark-on-surface': '#E2E3E1',
-        'dark-surface-variant': '#444842',
-        'dark-on-surface-variant': '#C4C8C0',
-        'dark-outline': '#8E928B',
-        'dark-outline-variant': '#444842',
-        'dark-inverse-surface': '#E2E3E1',
-        'dark-inverse-on-surface': '#2F3130',
-        'dark-inverse-primary': '#536252',
-      },
-      borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '6px',
-        'md': '8px',
-        'lg': '12px',
-        'xl': '16px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section-md': '64px',
-        'section-lg': '96px',
-        'page-margin': '32px',
-      },
-      fontFamily: {
-        'display': ['"Fraunces"', 'sans-serif'],
-        'headline': ['"Geologica"', 'sans-serif'],
-        'title': ['"Geologica"', 'sans-serif'],
-        'body': ['"Geologica"', 'sans-serif'],
-        'label': ['"Geologica"', 'sans-serif'],
-        'mono': ['"Red Hat Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '600' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
-        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
-        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '500' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
-        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
-        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
-        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
-        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
-        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'spatial-lift': '350ms',
-        'surface-enter': '280ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'spatial-lift': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
-        'spatial-lift': 'cubic-bezier(0.16, 1, 0.3, 1)',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-  </style>
+  <title>Request Zoning Data or a WebGIS Quote | GIS Gynix</title>
+  <meta name="description" content="Tell us which US municipalities or what WebGIS or GIS project you need, and the GIS Gynix team will reply.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GIS Gynix">
+  <meta property="og:title" content="Request Zoning Data or a WebGIS Quote | GIS Gynix">
+  <meta property="og:description" content="Tell us which US municipalities or what WebGIS or GIS project you need, and the GIS Gynix team will reply.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- seo:url /book-us -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "#org", "name": "GIS Gynix", "areaServed": ["US", "Worldwide"], "description": "US zoning data (district shapes, FAR, height, setbacks, permitted uses) for PropTech, real estate and engineering teams, plus custom WebGIS development.", "sameAs": ["https://www.linkedin.com/company/gis-gynix/posts/", "https://www.facebook.com/people/GIS-gynix/61553547554500/"]}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Geologica:wght@400;500;600&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=admin_panel_settings,analytics,arrow_forward,calendar_month,call,check,check_circle,close,domain,download,expand_more,fit_screen,layers,link,mail,map,mark_email_read,north_east,open_in_new,phone_in_talk,satellite_alt,south,table_view,water,zoom_in&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -239,8 +92,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="lg:col-span-7 flex flex-col gap-6">
               <div class="flex flex-col gap-3">
                 <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary"><h3 style="margin: 0px 0px 6px; padding-top: 0px; color: rgb(11, 38, 48); font-family: Syne, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.12; letter-spacing: normal; text-transform: capitalize;">Send us a message</h3></span>
-                <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance"></h1><h2 style="margin: 0px 0px 14px; padding-top: 1.5rem; color: rgb(11, 38, 48); font-family: Syne, sans-serif; font-weight: 600; font-size: clamp(26px, 3vw, 36px); line-height: 1.12; letter-spacing: normal; text-transform: capitalize; background-color: rgb(255, 255, 255);">We would love to hear from you.</h2>
-                <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty"><span style="color: rgb(66, 82, 88); font-family: Poppins, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);">Reach out about a project, a partnership, or just to explore what is possible with geospatial intelligence.</span></p>
+                <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">We would love to hear from you.</h1>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Reach out about a project, a partnership, or just to explore what is possible with geospatial intelligence.</p>
               </div>
 
               <form id="booking-form" action="https://api.web3forms.com/submit" method="POST" class="p-8 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-6">
@@ -398,6 +251,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <ul class="flex flex-col gap-2 text-body-sm text-light-on-surface-variant">
               <li><a href="/" class="hover:text-light-primary transition-colors">Home</a></li>
               <li><a href="/services" class="hover:text-light-primary transition-colors">Services</a></li>
+              <li><a href="/zoning-data-api" class="hover:text-light-primary transition-colors">Zoning Data &amp; API</a></li>
+              <li><a href="/webgis-development" class="hover:text-light-primary transition-colors">WebGIS Development</a></li>
               <li><a href="/spatial-lab" class="hover:text-light-primary transition-colors">Spatial Lab</a></li>
               <li><a href="/about" class="hover:text-light-primary transition-colors">About</a></li>
               <li><a href="/zoning-intel" class="hover:text-light-primary transition-colors">Zoning Intel</a></li>
